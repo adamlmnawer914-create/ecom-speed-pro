@@ -4,6 +4,8 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { X, Search, Sparkles, ArrowLeft, Check, Layers, Zap, Flame, Crown } from "lucide-react";
 
+import { PACKAGES } from "@/constants/packages";
+
 interface SearchModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -20,42 +22,20 @@ export default function SearchModal({
   const [searchTerm, setSearchTerm] = useState(query || "");
 
   const allServices = [
-    {
-      id: "landing-local",
-      name: "صفحة هبوط — السوق المحلي 🇲🇦 (1,500 MAD)",
-      category: "خدمات تصميم وتطوير المتاجر المحلية",
-      price: "1500 درهم",
-      badge: "الأكثر طلباً 🔥",
-      desc: "صفحة هبوط مخصصة لمنتج رابح بمعدل تحويل مرتفع وسرعة فائقة في السوق المغربي",
-      image: "/images/morocco_landing_showcase.jpg",
-    },
-    {
-      id: "store-local",
-      name: "متجر متكامل + لوحة تحكم — السوق المحلي 🇲🇦 (3,000 MAD)",
-      category: "خدمات تصميم وتطوير المتاجر المحلية",
-      price: "3000 درهم",
-      badge: "الأكثر مبيعاً ⚡",
-      desc: "متجر متكامل متعدد المنتجات مع لوحة تحكم إدارية للعلامات التجارية بالمغرب",
-      image: "/images/morocco_store_showcase.jpg",
-    },
-    {
-      id: "landing-intl",
-      name: "صفحة هبوط — السوق الدولي 🌐 (4,500 MAD)",
-      category: "حلول التجارة الدولية العالمية",
-      price: "4500 درهم",
-      badge: "مميز دولياً 🌐",
-      desc: "صفحة هبوط احترافية مخصصة للأسواق الأمريكية والكندية والأسترالية",
-      image: "/images/international_landing_showcase.jpg",
-    },
-    {
-      id: "store-intl",
-      name: "متجر متكامل + لوحة تحكم — السوق الدولي 🌐 (9,000 MAD)",
-      category: "حلول التجارة الدولية العالمية",
-      price: "9000 درهم",
-      badge: "VIP الخيار الأقوى 👑",
-      desc: "منصة تجارة إلكترونية دولية متطورة مع لوحة تحكم، فواتير أوتوماتيكية، وبوابات دفع عالمية",
-      image: "/images/international_store_showcase.jpg",
-    },
+    ...PACKAGES.map((pkg) => ({
+      id: pkg.id,
+      name: `${pkg.name} — السوق المحلي (Morocco Market) (${pkg.localPrice.toLocaleString("en-US")} MAD)`,
+      category:
+        pkg.category === "landing"
+          ? "صفحات الهبوط (Landing Pages)"
+          : "المتاجر الإلكترونية (E-commerce Stores)",
+      price: `${pkg.localPrice.toLocaleString("en-US")} MAD`,
+      badge: pkg.badgeText
+        ? pkg.badgeText
+        : `دولياً: ${pkg.globalPrice.toLocaleString("en-US")} USD`,
+      desc: `${pkg.shortDescription} • السعر الدولي: ${pkg.globalPrice.toLocaleString("en-US")} USD`,
+      image: pkg.image,
+    })),
     {
       id: "templates",
       name: "قوالب التجارة الإلكترونية فائقة السرعة",

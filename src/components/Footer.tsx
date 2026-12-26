@@ -45,66 +45,118 @@ export default function Footer({ onOpenOrderModal, onOpenPolicyModal }: FooterPr
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  // Packages — RTL order: 1,500 (right) → 3,000 → 4,500 → 9,000 (left)
+  // The 7 unified packages (Local MAD prices shown, global USD noted)
   const packages = [
     {
-      id: "landing-local",
-      name: "صفحة هبوط محلية",
-      price: "1,500 د.م",
-      priceValue: "1500 درهم",
-      planTier: "صفحة هبوط — السوق المحلي 🇲🇦 (1,500 MAD)",
+      id: "basic",
+      name: "BASIC",
+      price: "490 MAD",
+      subPrice: "دولياً: 980 USD",
+      priceValue: "490 MAD",
+      planTier: "BASIC — السوق المحلي (Morocco Market) (490 MAD)",
       icon: Flame,
-      iconBg: "from-rose-500 to-pink-600",
-      iconShadow: "shadow-[0_6px_20px_rgba(244,63,94,0.5)]",
-      cardBg: "from-white/90 to-rose-50/70",
-      cardBorder: "border-rose-200/70 hover:border-rose-400",
-      cardShadow: "shadow-[0_8px_32px_rgba(244,63,94,0.12)] hover:shadow-[0_16px_44px_rgba(244,63,94,0.28)]",
-      priceBg: "from-rose-500 via-pink-500 to-fuchsia-600",
-      emoji: "🇲🇦",
+      iconBg: "from-sky-500 to-blue-600",
+      iconShadow: "shadow-[0_6px_20px_rgba(14,165,233,0.4)]",
+      cardBg: "from-white/90 to-sky-50/70",
+      cardBorder: "border-sky-200/70 hover:border-sky-400",
+      cardShadow: "shadow-[0_8px_28px_rgba(14,165,233,0.12)] hover:shadow-[0_14px_38px_rgba(14,165,233,0.24)]",
+      priceBg: "from-sky-500 via-blue-600 to-blue-700",
+      emoji: "🚀",
     },
     {
-      id: "store-local",
-      name: "متجر محلي متكامل",
-      price: "3,000 د.م",
-      priceValue: "3000 درهم",
-      planTier: "متجر متكامل + لوحة تحكم — السوق المحلي 🇲🇦 (3,000 MAD)",
+      id: "business",
+      name: "BUSINESS",
+      price: "950 MAD",
+      subPrice: "دولياً: 1,900 USD",
+      priceValue: "950 MAD",
+      planTier: "BUSINESS — السوق المحلي (Morocco Market) (950 MAD)",
+      icon: Flame,
+      iconBg: "from-blue-600 to-indigo-600",
+      iconShadow: "shadow-[0_6px_20px_rgba(37,99,235,0.45)]",
+      cardBg: "from-white/90 to-blue-50/70",
+      cardBorder: "border-blue-200/70 hover:border-blue-400",
+      cardShadow: "shadow-[0_8px_28px_rgba(37,99,235,0.14)] hover:shadow-[0_14px_38px_rgba(37,99,235,0.26)]",
+      priceBg: "from-blue-600 via-indigo-600 to-violet-600",
+      emoji: "🔥",
+    },
+    {
+      id: "pro",
+      name: "PRO",
+      price: "1,500 MAD",
+      subPrice: "دولياً: 3,000 USD",
+      priceValue: "1,500 MAD",
+      planTier: "PRO — السوق المحلي (Morocco Market) (1,500 MAD)",
+      icon: Globe,
+      iconBg: "from-rose-500 to-purple-600",
+      iconShadow: "shadow-[0_6px_20px_rgba(192,38,211,0.4)]",
+      cardBg: "from-white/90 to-fuchsia-50/70",
+      cardBorder: "border-fuchsia-200/70 hover:border-fuchsia-400",
+      cardShadow: "shadow-[0_8px_28px_rgba(192,38,211,0.12)] hover:shadow-[0_14px_38px_rgba(192,38,211,0.24)]",
+      priceBg: "from-rose-500 via-fuchsia-600 to-purple-600",
+      emoji: "⚡",
+    },
+    {
+      id: "basic-store",
+      name: "BASIC STORE",
+      price: "2,000 MAD",
+      subPrice: "دولياً: 4,000 USD",
+      priceValue: "2,000 MAD",
+      planTier: "BASIC STORE — السوق المحلي (Morocco Market) (2,000 MAD)",
+      icon: Store,
+      iconBg: "from-teal-500 to-emerald-600",
+      iconShadow: "shadow-[0_6px_20px_rgba(20,184,166,0.4)]",
+      cardBg: "from-white/90 to-teal-50/70",
+      cardBorder: "border-teal-200/70 hover:border-teal-400",
+      cardShadow: "shadow-[0_8px_28px_rgba(20,184,166,0.12)] hover:shadow-[0_14px_38px_rgba(20,184,166,0.24)]",
+      priceBg: "from-teal-500 via-emerald-600 to-cyan-600",
+      emoji: "🛍️",
+    },
+    {
+      id: "advanced-store",
+      name: "ADVANCED STORE",
+      price: "2,500 MAD",
+      subPrice: "دولياً: 5,000 USD",
+      priceValue: "2,500 MAD",
+      planTier: "ADVANCED STORE — السوق المحلي (Morocco Market) (2,500 MAD)",
       icon: Store,
       iconBg: "from-cyan-500 to-blue-600",
-      iconShadow: "shadow-[0_6px_20px_rgba(6,182,212,0.5)]",
+      iconShadow: "shadow-[0_6px_20px_rgba(6,182,212,0.4)]",
       cardBg: "from-white/90 to-cyan-50/70",
       cardBorder: "border-cyan-200/70 hover:border-cyan-400",
-      cardShadow: "shadow-[0_8px_32px_rgba(6,182,212,0.12)] hover:shadow-[0_16px_44px_rgba(6,182,212,0.28)]",
-      priceBg: "from-cyan-500 via-blue-500 to-indigo-600",
-      emoji: "🇲🇦",
+      cardShadow: "shadow-[0_8px_28px_rgba(6,182,212,0.12)] hover:shadow-[0_14px_38px_rgba(6,182,212,0.24)]",
+      priceBg: "from-cyan-500 via-blue-600 to-indigo-600",
+      emoji: "✨",
     },
     {
-      id: "landing-intl",
-      name: "صفحة هبوط دولية",
-      price: "4,500 د.م",
-      priceValue: "4500 درهم",
-      planTier: "صفحة هبوط — السوق الدولي 🌐 (4,500 MAD)",
-      icon: Globe,
-      iconBg: "from-emerald-500 to-teal-600",
-      iconShadow: "shadow-[0_6px_20px_rgba(16,185,129,0.5)]",
-      cardBg: "from-white/90 to-emerald-50/70",
-      cardBorder: "border-emerald-200/70 hover:border-emerald-400",
-      cardShadow: "shadow-[0_8px_32px_rgba(16,185,129,0.12)] hover:shadow-[0_16px_44px_rgba(16,185,129,0.28)]",
-      priceBg: "from-emerald-500 via-teal-500 to-cyan-500",
-      emoji: "🌐",
+      id: "pro-store",
+      name: "PRO STORE",
+      price: "3,000 MAD",
+      subPrice: "دولياً: 6,000 USD",
+      priceValue: "3,000 MAD",
+      planTier: "PRO STORE — السوق المحلي (Morocco Market) (3,000 MAD)",
+      icon: Store,
+      iconBg: "from-indigo-600 to-violet-600",
+      iconShadow: "shadow-[0_6px_20px_rgba(79,70,229,0.45)]",
+      cardBg: "from-white/90 to-indigo-50/70",
+      cardBorder: "border-indigo-200/70 hover:border-indigo-400",
+      cardShadow: "shadow-[0_8px_28px_rgba(79,70,229,0.14)] hover:shadow-[0_14px_38px_rgba(79,70,229,0.26)]",
+      priceBg: "from-indigo-600 via-blue-600 to-violet-600",
+      emoji: "💎",
     },
     {
-      id: "store-intl",
-      name: "متجر دولي VIP",
-      price: "9,000 د.م",
-      priceValue: "9000 درهم",
-      planTier: "متجر متكامل + لوحة تحكم — السوق الدولي 🌐 (9,000 MAD)",
+      id: "elite-store",
+      name: "ELITE STORE",
+      price: "4,500 MAD",
+      subPrice: "دولياً: 9,000 USD",
+      priceValue: "4,500 MAD",
+      planTier: "ELITE STORE — السوق المحلي (Morocco Market) (4,500 MAD)",
       icon: Crown,
-      iconBg: "from-violet-600 via-purple-600 to-indigo-700",
-      iconShadow: "shadow-[0_6px_20px_rgba(124,58,237,0.6)]",
-      cardBg: "from-white/90 to-violet-50/70",
-      cardBorder: "border-violet-200/70 hover:border-violet-400",
-      cardShadow: "shadow-[0_8px_32px_rgba(124,58,237,0.15)] hover:shadow-[0_16px_44px_rgba(124,58,237,0.32)]",
-      priceBg: "from-violet-600 via-purple-600 to-indigo-600",
+      iconBg: "from-amber-400 to-orange-500",
+      iconShadow: "shadow-[0_6px_20px_rgba(245,158,11,0.5)]",
+      cardBg: "from-white/90 to-amber-50/70",
+      cardBorder: "border-amber-200/80 hover:border-amber-400",
+      cardShadow: "shadow-[0_8px_28px_rgba(245,158,11,0.15)] hover:shadow-[0_14px_38px_rgba(245,158,11,0.28)]",
+      priceBg: "from-amber-500 via-yellow-500 to-orange-500",
       emoji: "👑",
     },
   ];
@@ -223,27 +275,26 @@ export default function Footer({ onOpenOrderModal, onOpenPolicyModal }: FooterPr
             </div>
           </div>
 
-          {/* Row 1: 4 Service Package Cards */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-5 sm:mb-6">
+          {/* Row 1: 7 Unified Service Package Cards */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-3 mb-5 sm:mb-6">
             {packages.map((pkg) => {
               const PkgIcon = pkg.icon;
               return (
                 <button
                   key={pkg.id}
                   onClick={() => onOpenOrderModal?.(pkg.planTier, pkg.priceValue)}
-                  className={`group relative rounded-3xl bg-gradient-to-b ${pkg.cardBg} backdrop-blur-md border ${pkg.cardBorder} ${pkg.cardShadow} p-4 sm:p-5 flex flex-col items-center gap-3 cursor-pointer transition-all duration-300 hover:scale-[1.05] hover:-translate-y-1.5 text-center overflow-hidden`}
+                  className={`group relative rounded-3xl bg-gradient-to-b ${pkg.cardBg} backdrop-blur-md border ${pkg.cardBorder} ${pkg.cardShadow} p-3.5 sm:p-4 flex flex-col items-center gap-2.5 cursor-pointer transition-all duration-300 hover:scale-[1.04] hover:-translate-y-1 text-center overflow-hidden`}
                 >
                   <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-white/90 to-transparent" />
-                  <div className="absolute inset-x-6 bottom-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
-                  <div className={`relative w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-2xl bg-gradient-to-br ${pkg.iconBg} ${pkg.iconShadow} flex items-center justify-center group-hover:scale-110 group-hover:-translate-y-1 transition-all duration-300`}>
-                    <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-white/40 via-white/10 to-transparent" />
-                    <PkgIcon className="w-8 h-8 sm:w-9 sm:h-9 text-white relative z-10 drop-shadow-md" />
-                    <span className="absolute -top-2.5 -right-2.5 w-6 h-6 bg-white rounded-full flex items-center justify-center shadow-md border border-slate-200/50 text-sm">{pkg.emoji}</span>
+                  <div className={`relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br ${pkg.iconBg} ${pkg.iconShadow} flex items-center justify-center group-hover:scale-110 transition-all duration-300`}>
+                    <PkgIcon className="w-6 h-6 sm:w-7 sm:h-7 text-white relative z-10 drop-shadow-md" />
+                    <span className="absolute -top-2 -right-2 w-5 h-5 bg-white rounded-full flex items-center justify-center shadow-md border border-slate-200/50 text-xs">{pkg.emoji}</span>
                   </div>
-                  <span className="text-[13px] sm:text-sm font-black text-[#0b1739] leading-snug">{pkg.name}</span>
-                  <div className={`w-full py-2 px-2 rounded-2xl bg-gradient-to-r ${pkg.priceBg} text-white text-sm sm:text-[15px] font-black shadow-lg text-center`}>
+                  <span dir="ltr" className="text-[11px] sm:text-xs font-black text-[#0b1739] leading-snug">{pkg.name}</span>
+                  <div dir="ltr" className={`w-full py-1.5 px-2 rounded-xl bg-gradient-to-r ${pkg.priceBg} text-white text-xs sm:text-[13px] font-black shadow-md text-center`}>
                     {pkg.price}
                   </div>
+                  <span className="text-[10px] font-bold text-slate-500">{pkg.subPrice}</span>
                 </button>
               );
             })}

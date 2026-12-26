@@ -27,11 +27,11 @@ export default function CartModal({
 }: CartModalProps) {
   const [items, setItems] = useState<CartItem[]>([
     {
-      id: "landing-local",
-      name: "صفحة هبوط — السوق المحلي 🇲🇦 (1,500 MAD)",
-      price: "1500 درهم",
-      priceNum: 1500,
-      badge: "الأكثر طلباً 🔥",
+      id: "basic",
+      name: "BASIC — السوق المحلي (Morocco Market) (490 MAD)",
+      price: "490 MAD",
+      priceNum: 490,
+      badge: "الأكثر سهولة 🚀",
       image: "/images/morocco_landing_showcase.jpg",
     },
   ]);
@@ -93,17 +93,17 @@ export default function CartModal({
               <button
                 onClick={() => {
                   addPlan({
-                    id: "landing",
-                    name: "صفحة الهبوط السريعة (Landing Page)",
-                    price: "500 درهم",
-                    priceNum: 500,
-                    badge: "الأكثر طلباً 🔥",
-                    image: "/images/card_landing_new.png",
+                    id: "basic",
+                    name: "BASIC — السوق المحلي (Morocco Market) (490 MAD)",
+                    price: "490 MAD",
+                    priceNum: 490,
+                    badge: "انطلاقة سريعة 🚀",
+                    image: "/images/morocco_landing_showcase.jpg",
                   });
                 }}
                 className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-black shadow-md hover:bg-blue-700 transition-colors"
               >
-                + إضافة باقة صفحة الهبوط (500 درهم)
+                + إضافة باقة BASIC (490 MAD)
               </button>
             </div>
           ) : (
@@ -167,8 +167,8 @@ export default function CartModal({
         <div className="pt-4 border-t border-slate-100 space-y-3">
           <div className="flex items-center justify-between text-sm font-black text-slate-900">
             <span>المجموع النهائي:</span>
-            <span className="text-lg font-mono text-blue-700 font-black">
-              {total} درهم
+            <span className="text-lg font-mono text-blue-700 font-black" dir="ltr">
+              {total.toLocaleString("en-US")} MAD
             </span>
           </div>
 
@@ -177,8 +177,8 @@ export default function CartModal({
               onClick={() => {
                 onClose();
                 const selected = items[0] || {
-                  name: "المتجر القياسي متعدد المنتجات",
-                  price: "1500 درهم",
+                  name: "BASIC — السوق المحلي (Morocco Market) (490 MAD)",
+                  price: "490 MAD",
                 };
                 onOpenOrderModal?.(selected.name, selected.price);
               }}
@@ -192,7 +192,7 @@ export default function CartModal({
               href={`https://wa.me/212762357491?text=${encodeURIComponent(
                 `مرحباً Ecom Speed Pro، أريد إتمام طلبي عبر واتساب: ${
                   items[0]?.name || "باقة المتجر الإلكتروني"
-                } بسعر ${total} درهم`
+                } بسعر ${total.toLocaleString("en-US")} MAD`
               )}`}
               target="_blank"
               rel="noreferrer"

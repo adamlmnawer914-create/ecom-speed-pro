@@ -17,19 +17,19 @@ export default function WishlistModal({
 }: WishlistModalProps) {
   const [items, setItems] = useState([
     {
-      id: "store-intl",
-      name: "متجر متكامل + لوحة تحكم — السوق الدولي 🌐 (9,000 MAD)",
-      price: "9000 درهم",
-      badge: "VIP الخيار الأقوى 👑",
-      desc: "نظام متكامل بلوحة تحكم، ربط الدفع الإلكتروني، وتطبيق ويب فائق السرعة",
+      id: "pro-store",
+      name: "PRO STORE — السوق المحلي (Morocco Market) (3,000 MAD)",
+      price: "3,000 MAD",
+      badge: "الأكثر مبيعاً ⚡",
+      desc: "متجر احترافي متكامل حتى 100 منتج مع بوابات الدفع وإحصائيات متقدمة",
       image: "/images/international_store_showcase.jpg",
     },
     {
-      id: "landing-local",
-      name: "صفحة هبوط — السوق المحلي 🇲🇦 (1,500 MAD)",
-      price: "1500 درهم",
+      id: "business",
+      name: "BUSINESS — السوق المحلي (Morocco Market) (950 MAD)",
+      price: "950 MAD",
       badge: "الأكثر طلباً 🔥",
-      desc: "صفحة هبوط احترافية مخصصة لمنتج رابح بمعدل تحويل مرتفع في السوق المغربي",
+      desc: "صفحة هبوط مخصصة واحترافية مع أقسام تسويقية وآراء العملاء",
       image: "/images/morocco_landing_showcase.jpg",
     },
   ]);

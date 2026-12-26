@@ -96,57 +96,87 @@ export default function Navbar({
               </button>
 
               {servicesDropdown && (
-                <div className="absolute top-full right-0 mt-1.5 w-72 bg-white/95 backdrop-blur-xl border border-blue-150 rounded-2xl shadow-[0_15px_40px_rgba(37,99,235,0.15)] p-2.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150 flex flex-col gap-1.5">
-                  <div className="px-2 py-1 text-[10px] font-black uppercase tracking-wider text-rose-600 bg-rose-50/80 rounded-lg flex items-center justify-between">
-                    <span>🇲🇦 السوق المحلي (المغرب)</span>
-                    <span className="font-mono text-[9px]">MAD</span>
+                <div className="absolute top-full right-0 mt-1.5 w-80 max-h-[75vh] overflow-y-auto bg-white/95 backdrop-blur-xl border border-blue-150 rounded-2xl shadow-[0_15px_40px_rgba(37,99,235,0.15)] p-2.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150 flex flex-col gap-1">
+                  <div className="px-2 py-1 text-[10px] font-black uppercase tracking-wider text-blue-700 bg-blue-50/80 rounded-lg flex items-center justify-between">
+                    <span>صفحات الهبوط (3 باقات)</span>
+                    <span className="font-mono text-[9px]">MAD / USD</span>
                   </div>
                   <button
                     onClick={() => {
-                      navigateToSection("services");
-                      onOpenOrderModal?.("صفحة هبوط — السوق المحلي 🇲🇦 (1,500 MAD)", "1500 درهم");
+                      setServicesDropdown(false);
+                      onOpenOrderModal?.("BASIC — السوق المحلي (Morocco Market) (490 MAD)", "490 MAD");
                     }}
-                    className="w-full text-right px-3 py-2 rounded-xl text-xs font-bold text-[#0a193c] hover:bg-rose-50 hover:text-rose-700 transition-colors cursor-pointer flex items-center justify-between group"
+                    className="w-full text-right px-3 py-1.5 rounded-xl text-xs font-bold text-[#0a193c] hover:bg-sky-50 hover:text-sky-700 transition-colors cursor-pointer flex items-center justify-between"
                   >
-                    <span>صفحة هبوط محلية</span>
-                    <span className="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-mono text-[11px] font-black">1,500 DH</span>
+                    <span dir="ltr">BASIC</span>
+                    <span className="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 font-mono text-[10px] font-black" dir="ltr">490 MAD • 980 USD</span>
                   </button>
                   <button
                     onClick={() => {
-                      navigateToSection("services");
-                      onOpenOrderModal?.("متجر متكامل + لوحة تحكم — السوق المحلي 🇲🇦 (3,000 MAD)", "3000 درهم");
+                      setServicesDropdown(false);
+                      onOpenOrderModal?.("BUSINESS — السوق المحلي (Morocco Market) (950 MAD)", "950 MAD");
                     }}
-                    className="w-full text-right px-3 py-2 rounded-xl text-xs font-bold text-[#0a193c] hover:bg-cyan-50 hover:text-cyan-700 transition-colors cursor-pointer flex items-center justify-between group"
+                    className="w-full text-right px-3 py-1.5 rounded-xl text-xs font-bold text-[#0a193c] hover:bg-blue-50 hover:text-blue-700 transition-colors cursor-pointer flex items-center justify-between"
                   >
-                    <span>متجر محلي متكامل</span>
-                    <span className="px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-800 font-mono text-[11px] font-black">3,000 DH</span>
+                    <span dir="ltr">BUSINESS</span>
+                    <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 font-mono text-[10px] font-black" dir="ltr">950 MAD • 1,900 USD</span>
+                  </button>
+                  <button
+                    onClick={() => {
+                      setServicesDropdown(false);
+                      onOpenOrderModal?.("PRO — السوق المحلي (Morocco Market) (1,500 MAD)", "1,500 MAD");
+                    }}
+                    className="w-full text-right px-3 py-1.5 rounded-xl text-xs font-bold text-[#0a193c] hover:bg-fuchsia-50 hover:text-fuchsia-700 transition-colors cursor-pointer flex items-center justify-between"
+                  >
+                    <span dir="ltr">PRO</span>
+                    <span className="px-2 py-0.5 rounded-full bg-fuchsia-100 text-fuchsia-800 font-mono text-[10px] font-black" dir="ltr">1,500 MAD • 3,000 USD</span>
                   </button>
 
                   <div className="my-0.5 border-t border-slate-100" />
 
-                  <div className="px-2 py-1 text-[10px] font-black uppercase tracking-wider text-emerald-700 bg-emerald-50/80 rounded-lg flex items-center justify-between">
-                    <span>🌐 السوق الدولي (US/CA/AU)</span>
-                    <span className="font-mono text-[9px]">VIP</span>
+                  <div className="px-2 py-1 text-[10px] font-black uppercase tracking-wider text-indigo-700 bg-indigo-50/80 rounded-lg flex items-center justify-between">
+                    <span>المتاجر الإلكترونية (4 باقات)</span>
+                    <span className="font-mono text-[9px]">MAD / USD</span>
                   </div>
                   <button
                     onClick={() => {
-                      navigateToSection("services");
-                      onOpenOrderModal?.("صفحة هبوط — السوق الدولي 🌐 (4,500 MAD)", "4500 درهم");
+                      setServicesDropdown(false);
+                      onOpenOrderModal?.("BASIC STORE — السوق المحلي (Morocco Market) (2,000 MAD)", "2,000 MAD");
                     }}
-                    className="w-full text-right px-3 py-2 rounded-xl text-xs font-bold text-[#0a193c] hover:bg-emerald-50 hover:text-emerald-700 transition-colors cursor-pointer flex items-center justify-between group"
+                    className="w-full text-right px-3 py-1.5 rounded-xl text-xs font-bold text-[#0a193c] hover:bg-teal-50 hover:text-teal-700 transition-colors cursor-pointer flex items-center justify-between"
                   >
-                    <span>صفحة هبوط دولية</span>
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono text-[11px] font-black">4,500 DH</span>
+                    <span dir="ltr">BASIC STORE</span>
+                    <span className="px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 font-mono text-[10px] font-black" dir="ltr">2,000 MAD • 4,000 USD</span>
                   </button>
                   <button
                     onClick={() => {
-                      navigateToSection("services");
-                      onOpenOrderModal?.("متجر متكامل + لوحة تحكم — السوق الدولي 🌐 (9,000 MAD)", "9000 درهم");
+                      setServicesDropdown(false);
+                      onOpenOrderModal?.("ADVANCED STORE — السوق المحلي (Morocco Market) (2,500 MAD)", "2,500 MAD");
                     }}
-                    className="w-full text-right px-3 py-2 rounded-xl text-xs font-bold text-[#0a193c] hover:bg-amber-50 hover:text-amber-800 transition-colors cursor-pointer flex items-center justify-between group"
+                    className="w-full text-right px-3 py-1.5 rounded-xl text-xs font-bold text-[#0a193c] hover:bg-cyan-50 hover:text-cyan-700 transition-colors cursor-pointer flex items-center justify-between"
                   >
-                    <span>متجر دولي VIP</span>
-                    <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-mono text-[11px] font-black">9,000 DH</span>
+                    <span dir="ltr">ADVANCED STORE</span>
+                    <span className="px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-800 font-mono text-[10px] font-black" dir="ltr">2,500 MAD • 5,000 USD</span>
+                  </button>
+                  <button
+                    onClick={() => {
+                      setServicesDropdown(false);
+                      onOpenOrderModal?.("PRO STORE — السوق المحلي (Morocco Market) (3,000 MAD)", "3,000 MAD");
+                    }}
+                    className="w-full text-right px-3 py-1.5 rounded-xl text-xs font-bold text-[#0a193c] hover:bg-indigo-50 hover:text-indigo-700 transition-colors cursor-pointer flex items-center justify-between"
+                  >
+                    <span dir="ltr">PRO STORE</span>
+                    <span className="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 font-mono text-[10px] font-black" dir="ltr">3,000 MAD • 6,000 USD</span>
+                  </button>
+                  <button
+                    onClick={() => {
+                      setServicesDropdown(false);
+                      onOpenOrderModal?.("ELITE STORE — السوق المحلي (Morocco Market) (4,500 MAD)", "4,500 MAD");
+                    }}
+                    className="w-full text-right px-3 py-1.5 rounded-xl text-xs font-bold text-[#0a193c] hover:bg-amber-50 hover:text-amber-800 transition-colors cursor-pointer flex items-center justify-between"
+                  >
+                    <span dir="ltr">ELITE STORE</span>
+                    <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-mono text-[10px] font-black" dir="ltr">4,500 MAD • 9,000 USD</span>
                   </button>
                 </div>
               )}
@@ -330,52 +360,82 @@ export default function Navbar({
                 </button>
                 {mobileServicesOpen && (
                   <div className="px-3 pb-3 space-y-1.5 text-xs font-bold">
-                    <div className="px-2 py-1 text-[10px] font-black text-rose-600 bg-rose-50/80 rounded-lg">
-                      🇲🇦 باقات السوق المحلي
+                    <div className="px-2 py-1 text-[10px] font-black text-blue-700 bg-blue-50/80 rounded-lg">
+                      صفحات الهبوط (محلي MAD)
                     </div>
                     <button
                       onClick={() => {
-                        navigateToSection("services");
-                        onOpenOrderModal?.("صفحة هبوط — السوق المحلي 🇲🇦 (1,500 MAD)", "1500 درهم");
+                        setMobileMenuOpen(false);
+                        onOpenOrderModal?.("BASIC — السوق المحلي (Morocco Market) (490 MAD)", "490 MAD");
                       }}
-                      className="w-full text-right p-2.5 rounded-xl bg-white text-slate-800 hover:text-rose-600 flex items-center justify-between shadow-xs cursor-pointer"
+                      className="w-full text-right p-2 rounded-xl bg-white text-slate-800 flex items-center justify-between shadow-xs cursor-pointer"
                     >
-                      <span>• صفحة هبوط — السوق المحلي</span>
-                      <span className="font-mono text-rose-600 font-black">1,500 DH</span>
+                      <span dir="ltr">BASIC</span>
+                      <span className="font-mono text-sky-700 font-black" dir="ltr">490 MAD</span>
                     </button>
                     <button
                       onClick={() => {
-                        navigateToSection("services");
-                        onOpenOrderModal?.("متجر متكامل + لوحة تحكم — السوق المحلي 🇲🇦 (3,000 MAD)", "3000 درهم");
+                        setMobileMenuOpen(false);
+                        onOpenOrderModal?.("BUSINESS — السوق المحلي (Morocco Market) (950 MAD)", "950 MAD");
                       }}
-                      className="w-full text-right p-2.5 rounded-xl bg-white text-slate-800 hover:text-cyan-600 flex items-center justify-between shadow-xs cursor-pointer"
+                      className="w-full text-right p-2 rounded-xl bg-white text-slate-800 flex items-center justify-between shadow-xs cursor-pointer"
                     >
-                      <span>• متجر متكامل — السوق المحلي</span>
-                      <span className="font-mono text-cyan-600 font-black">3,000 DH</span>
+                      <span dir="ltr">BUSINESS</span>
+                      <span className="font-mono text-blue-700 font-black" dir="ltr">950 MAD</span>
+                    </button>
+                    <button
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        onOpenOrderModal?.("PRO — السوق المحلي (Morocco Market) (1,500 MAD)", "1,500 MAD");
+                      }}
+                      className="w-full text-right p-2 rounded-xl bg-white text-slate-800 flex items-center justify-between shadow-xs cursor-pointer"
+                    >
+                      <span dir="ltr">PRO</span>
+                      <span className="font-mono text-fuchsia-700 font-black" dir="ltr">1,500 MAD</span>
                     </button>
 
-                    <div className="pt-1 px-2 py-1 text-[10px] font-black text-emerald-700 bg-emerald-50/80 rounded-lg">
-                      🌐 باقات السوق الدولي
+                    <div className="pt-1 px-2 py-1 text-[10px] font-black text-indigo-700 bg-indigo-50/80 rounded-lg">
+                      المتاجر الإلكترونية (محلي MAD)
                     </div>
                     <button
                       onClick={() => {
-                        navigateToSection("services");
-                        onOpenOrderModal?.("صفحة هبوط — السوق الدولي 🌐 (4,500 MAD)", "4500 درهم");
+                        setMobileMenuOpen(false);
+                        onOpenOrderModal?.("BASIC STORE — السوق المحلي (Morocco Market) (2,000 MAD)", "2,000 MAD");
                       }}
-                      className="w-full text-right p-2.5 rounded-xl bg-white text-slate-800 hover:text-emerald-700 flex items-center justify-between shadow-xs cursor-pointer"
+                      className="w-full text-right p-2 rounded-xl bg-white text-slate-800 flex items-center justify-between shadow-xs cursor-pointer"
                     >
-                      <span>• صفحة هبوط — السوق الدولي</span>
-                      <span className="font-mono text-emerald-700 font-black">4,500 DH</span>
+                      <span dir="ltr">BASIC STORE</span>
+                      <span className="font-mono text-teal-700 font-black" dir="ltr">2,000 MAD</span>
                     </button>
                     <button
                       onClick={() => {
-                        navigateToSection("services");
-                        onOpenOrderModal?.("متجر متكامل + لوحة تحكم — السوق الدولي 🌐 (9,000 MAD)", "9000 درهم");
+                        setMobileMenuOpen(false);
+                        onOpenOrderModal?.("ADVANCED STORE — السوق المحلي (Morocco Market) (2,500 MAD)", "2,500 MAD");
                       }}
-                      className="w-full text-right p-2.5 rounded-xl bg-white text-slate-800 hover:text-amber-700 flex items-center justify-between shadow-xs cursor-pointer"
+                      className="w-full text-right p-2 rounded-xl bg-white text-slate-800 flex items-center justify-between shadow-xs cursor-pointer"
                     >
-                      <span>• متجر متكامل — السوق الدولي VIP</span>
-                      <span className="font-mono text-amber-700 font-black">9,000 DH</span>
+                      <span dir="ltr">ADVANCED STORE</span>
+                      <span className="font-mono text-cyan-700 font-black" dir="ltr">2,500 MAD</span>
+                    </button>
+                    <button
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        onOpenOrderModal?.("PRO STORE — السوق المحلي (Morocco Market) (3,000 MAD)", "3,000 MAD");
+                      }}
+                      className="w-full text-right p-2 rounded-xl bg-white text-slate-800 flex items-center justify-between shadow-xs cursor-pointer"
+                    >
+                      <span dir="ltr">PRO STORE</span>
+                      <span className="font-mono text-indigo-700 font-black" dir="ltr">3,000 MAD</span>
+                    </button>
+                    <button
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        onOpenOrderModal?.("ELITE STORE — السوق المحلي (Morocco Market) (4,500 MAD)", "4,500 MAD");
+                      }}
+                      className="w-full text-right p-2 rounded-xl bg-white text-slate-800 flex items-center justify-between shadow-xs cursor-pointer"
+                    >
+                      <span dir="ltr">ELITE STORE</span>
+                      <span className="font-mono text-amber-700 font-black" dir="ltr">4,500 MAD</span>
                     </button>
                   </div>
                 )}

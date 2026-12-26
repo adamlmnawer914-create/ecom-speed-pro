@@ -38,8 +38,8 @@ export default function Home() {
   }, []);
 
   const handleOpenOrder = (
-    plan = "متجر متكامل + لوحة تحكم — السوق المحلي 🇲🇦 (3,000 MAD)",
-    price = "3000 درهم",
+    plan = "PRO STORE — السوق المحلي (Morocco Market) (3,000 MAD)",
+    price = "3,000 MAD",
     whiteLabel = false
   ) => {
     router.push(
