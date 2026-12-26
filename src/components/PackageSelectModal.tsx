@@ -251,22 +251,61 @@ export default function PackageSelectModal({
                         </div>
                       </div>
 
-                      {/* Features */}
-                      <ul className="space-y-1.5 mb-4">
-                        {pkg.features.map((feature, idx) => (
-                          <li
-                            key={idx}
-                            className="flex items-start gap-2 text-[11px] text-[#1e293b] font-bold leading-snug"
-                          >
-                            <span
-                              className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${pkg.theme.checkBg}`}
+                      {/* Features (ELITE STORE split into 2 equal RTL columns) */}
+                      {pkg.id === "elite-store" ? (
+                        <div className="grid grid-cols-2 gap-x-2.5 gap-y-1.5 mb-4" dir="rtl">
+                          <ul className="space-y-1.5 min-w-0">
+                            {pkg.features
+                              .slice(0, Math.ceil(pkg.features.length / 2))
+                              .map((feature, idx) => (
+                                <li
+                                  key={idx}
+                                  className="flex items-start gap-1.5 text-[10px] sm:text-[10.5px] text-[#1e293b] font-bold leading-snug"
+                                >
+                                  <span
+                                    className={`w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${pkg.theme.checkBg}`}
+                                  >
+                                    <Check className="w-2 h-2 stroke-[3]" />
+                                  </span>
+                                  <span className="min-w-0 break-words">{feature}</span>
+                                </li>
+                              ))}
+                          </ul>
+                          <ul className="space-y-1.5 min-w-0">
+                            {pkg.features
+                              .slice(Math.ceil(pkg.features.length / 2))
+                              .map((feature, idx) => (
+                                <li
+                                  key={idx}
+                                  className="flex items-start gap-1.5 text-[10px] sm:text-[10.5px] text-[#1e293b] font-bold leading-snug"
+                                >
+                                  <span
+                                    className={`w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${pkg.theme.checkBg}`}
+                                  >
+                                    <Check className="w-2 h-2 stroke-[3]" />
+                                  </span>
+                                  <span className="min-w-0 break-words">{feature}</span>
+                                </li>
+                              ))}
+                          </ul>
+                        </div>
+                      ) : (
+                        <ul className="space-y-1.5 mb-4">
+                          {pkg.features.map((feature, idx) => (
+                            <li
+                              key={idx}
+                              className="flex items-start gap-2 text-[11px] text-[#1e293b] font-bold leading-snug"
                             >
-                              <Check className="w-2.5 h-2.5 stroke-[3]" />
-                            </span>
-                            <span>{feature}</span>
-                          </li>
-                        ))}
-                      </ul>
+                              <span
+                                className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${pkg.theme.checkBg}`}
+                              >
+                                <Check className="w-2.5 h-2.5 stroke-[3]" />
+                              </span>
+                              <span>{feature}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </div>
 
                     <button

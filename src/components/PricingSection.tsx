@@ -325,22 +325,61 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
                       </div>
                     </div>
 
-                    {/* Features List */}
-                    <ul className="space-y-2.5 mb-6">
-                      {pkg.features.map((feature, idx) => (
-                        <li
-                          key={idx}
-                          className="flex items-start gap-2.5 text-xs sm:text-[13px] text-[#1e293b] font-bold leading-relaxed"
-                        >
-                          <span
-                            className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${pkg.theme.checkBg}`}
+                    {/* Features List (ELITE STORE split into 2 equal RTL columns) */}
+                    {pkg.id === "elite-store" ? (
+                      <div className="grid grid-cols-2 gap-x-3 gap-y-2.5 mb-6" dir="rtl">
+                        <ul className="space-y-2.5 min-w-0">
+                          {pkg.features
+                            .slice(0, Math.ceil(pkg.features.length / 2))
+                            .map((feature, idx) => (
+                              <li
+                                key={idx}
+                                className="flex items-start gap-2 text-[11px] sm:text-xs text-[#1e293b] font-bold leading-snug"
+                              >
+                                <span
+                                  className={`w-4 h-4 sm:w-4.5 sm:h-4.5 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${pkg.theme.checkBg}`}
+                                >
+                                  <Check className="w-2.5 h-2.5 sm:w-3 sm:h-3 stroke-[3]" />
+                                </span>
+                                <span className="min-w-0 break-words">{feature}</span>
+                              </li>
+                            ))}
+                        </ul>
+                        <ul className="space-y-2.5 min-w-0">
+                          {pkg.features
+                            .slice(Math.ceil(pkg.features.length / 2))
+                            .map((feature, idx) => (
+                              <li
+                                key={idx}
+                                className="flex items-start gap-2 text-[11px] sm:text-xs text-[#1e293b] font-bold leading-snug"
+                              >
+                                <span
+                                  className={`w-4 h-4 sm:w-4.5 sm:h-4.5 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${pkg.theme.checkBg}`}
+                                >
+                                  <Check className="w-2.5 h-2.5 sm:w-3 sm:h-3 stroke-[3]" />
+                                </span>
+                                <span className="min-w-0 break-words">{feature}</span>
+                              </li>
+                            ))}
+                        </ul>
+                      </div>
+                    ) : (
+                      <ul className="space-y-2.5 mb-6">
+                        {pkg.features.map((feature, idx) => (
+                          <li
+                            key={idx}
+                            className="flex items-start gap-2.5 text-xs sm:text-[13px] text-[#1e293b] font-bold leading-relaxed"
                           >
-                            <Check className="w-3 h-3 stroke-[3]" />
-                          </span>
-                          <span>{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
+                            <span
+                              className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${pkg.theme.checkBg}`}
+                            >
+                              <Check className="w-3 h-3 stroke-[3]" />
+                            </span>
+                            <span>{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
 
                   {/* CTA Button */}
