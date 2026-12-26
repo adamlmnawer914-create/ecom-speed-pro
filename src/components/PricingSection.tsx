@@ -20,6 +20,7 @@ import {
   type MarketId,
   type ServiceCategory,
 } from "@/constants/packages";
+import AnimeCard3D, { triggerAnimeBurst } from "@/components/anime/AnimeCard3D";
 
 interface PricingSectionProps {
   onSelectPlan: (planName: string, price: string, whiteLabel?: boolean) => void;
@@ -74,7 +75,10 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
               type="button"
               role="tab"
               aria-selected={activeMarket === "local"}
-              onClick={() => setActiveMarket("local")}
+              onClick={(e) => {
+                triggerAnimeBurst(e, "#ef4444");
+                setActiveMarket("local");
+              }}
               className={`relative flex items-center gap-2 sm:gap-2.5 px-4 sm:px-6 py-2.5 sm:py-3 rounded-2xl text-xs sm:text-sm md:text-[15px] font-black transition-all duration-300 cursor-pointer select-none whitespace-nowrap ${
                 activeMarket === "local"
                   ? "bg-gradient-to-r from-red-600 via-rose-600 to-red-700 text-white shadow-[0_6px_25px_rgba(225,29,72,0.42)] border border-rose-300/60 scale-[1.02]"
@@ -108,7 +112,10 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
               type="button"
               role="tab"
               aria-selected={activeMarket === "global"}
-              onClick={() => setActiveMarket("global")}
+              onClick={(e) => {
+                triggerAnimeBurst(e, "#10b981");
+                setActiveMarket("global");
+              }}
               className={`relative flex items-center gap-2 sm:gap-2.5 px-4 sm:px-6 py-2.5 sm:py-3 rounded-2xl text-xs sm:text-sm md:text-[15px] font-black transition-all duration-300 cursor-pointer select-none whitespace-nowrap ${
                 activeMarket === "global"
                   ? "bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 text-white shadow-[0_6px_25px_rgba(16,185,129,0.42)] border border-emerald-300/60 scale-[1.02]"
@@ -150,7 +157,10 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
               type="button"
               role="tab"
               aria-selected={activeCategory === "landing"}
-              onClick={() => setActiveCategory("landing")}
+              onClick={(e) => {
+                triggerAnimeBurst(e, "#2563eb");
+                setActiveCategory("landing");
+              }}
               className={`flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all duration-300 cursor-pointer select-none whitespace-nowrap ${
                 activeCategory === "landing"
                   ? "bg-gradient-to-r from-[#1d4ed8] via-[#2563eb] to-[#4f46e5] text-white shadow-[0_6px_18px_rgba(37,99,235,0.32)] scale-[1.01]"
@@ -174,7 +184,10 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
               type="button"
               role="tab"
               aria-selected={activeCategory === "store"}
-              onClick={() => setActiveCategory("store")}
+              onClick={(e) => {
+                triggerAnimeBurst(e, "#4f46e5");
+                setActiveCategory("store");
+              }}
               className={`flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all duration-300 cursor-pointer select-none whitespace-nowrap ${
                 activeCategory === "store"
                   ? "bg-gradient-to-r from-[#1d4ed8] via-[#2563eb] to-[#4f46e5] text-white shadow-[0_6px_18px_rgba(37,99,235,0.32)] scale-[1.01]"
@@ -227,9 +240,10 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
             const orderPlanName = `${pkg.name} — ${market.orderLabel} (${pricing.formattedPrice})`;
 
             return (
-              <div
+              <AnimeCard3D
                 key={pkg.id}
-                className={`relative group rounded-[28px] overflow-hidden bg-white/92 hover:bg-white backdrop-blur-xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-1 ${pkg.theme.border} ${pkg.theme.glow} ${
+                maxTilt={6}
+                className={`relative group rounded-[28px] overflow-hidden bg-white/92 hover:bg-white backdrop-blur-xl transition-all duration-300 flex flex-col justify-between ${pkg.theme.border} ${pkg.theme.glow} ${
                   pkg.recommended ? "xl:scale-[1.02] z-10" : ""
                 }`}
               >
@@ -333,7 +347,10 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
                   <div className="pt-4 border-t border-slate-200/80">
                     <button
                       type="button"
-                      onClick={() => onSelectPlan(orderPlanName, pricing.formattedPrice, false)}
+                      onClick={(e) => {
+                        triggerAnimeBurst(e, activeMarket === "global" ? "#10b981" : "#2563eb");
+                        onSelectPlan(orderPlanName, pricing.formattedPrice, false);
+                      }}
                       className={`w-full py-3 px-4 rounded-2xl bg-gradient-to-r ${pkg.theme.buttonBg} text-sm sm:text-[15px] font-black flex items-center justify-center gap-2 shadow-md transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer`}
                     >
                       <ShoppingCart className="w-4 h-4 shrink-0" />
@@ -341,7 +358,7 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
                     </button>
                   </div>
                 </div>
-              </div>
+              </AnimeCard3D>
             );
           })}
         </div>
