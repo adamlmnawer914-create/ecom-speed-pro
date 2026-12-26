@@ -33,6 +33,7 @@ import WhatsAppIcon from "@/components/WhatsAppIcon";
 import PolicyModal from "@/components/PolicyModal";
 import PayPalIcon from "@/components/PayPalIcon";
 import { getPayPalPaymentLink } from "@/constants/paypal";
+import { MARKETS, findPackageByQuery, getPackagePricing, type MarketId } from "@/constants/packages";
 
 const MOROCCAN_CITIES = [
   "الدار البيضاء (Casablanca)",
@@ -121,6 +122,39 @@ function CheckoutContent() {
     const p = (selectedPlan || "").toLowerCase();
     const pr = parseInt((selectedPrice || "").replace(/[^0-9]/g, ""), 10) || 0;
 
+    // 0. Match the 7 canonical packages (local MAD / global USD)
+    const matchedPkg = findPackageByQuery(selectedPlan);
+    if (matchedPkg) {
+      const isGlobal =
+        p.includes("دولي") ||
+        p.includes("global") ||
+        p.includes("usd") ||
+        (selectedPrice || "").toLowerCase().includes("usd");
+      const marketId: MarketId = isGlobal ? "global" : "local";
+      const market = MARKETS[marketId];
+      const pricing = getPackagePricing(matchedPkg, marketId);
+      const whiteLabelFee =
+        matchedPkg.category === "landing"
+          ? isGlobal
+            ? 2000
+            : 1000
+          : isGlobal
+          ? 3000
+          : 1500;
+
+      return {
+        id: `${matchedPkg.id}-${marketId}`,
+        title: `${matchedPkg.name} — ${market.flag} ${market.label}`,
+        subtitle: matchedPkg.shortDescription,
+        image: matchedPkg.image,
+        badgeColor: matchedPkg.theme.badgeBg,
+        market: `${market.flag} ${market.sublabel}`,
+        currency: pricing.currency,
+        basePrice: pr > 0 ? pr : pricing.price,
+        whiteLabelFee,
+      };
+    }
+
     // 1. International Landing (4,500 DH base + 2,500 DH White-label = 7,000 DH)
     if (p.includes("هبوط") && (p.includes("دولي") || p.includes("intl") || pr === 4500 || pr === 7000)) {
       return {
@@ -130,6 +164,7 @@ function CheckoutContent() {
         image: "/images/international_landing_showcase.jpg",
         badgeColor: "from-emerald-500 to-teal-600 text-white",
         market: "🌐 US / CA / AU",
+        currency: "MAD" as const,
         basePrice: 4500,
         whiteLabelFee: 2500,
       };
@@ -154,6 +189,7 @@ function CheckoutContent() {
         image: "/images/international_store_showcase.jpg",
         badgeColor: "from-amber-400 to-yellow-500 text-slate-950",
         market: "🌐 US / CA / AU",
+        currency: "MAD" as const,
         basePrice: 9000,
         whiteLabelFee: 5000,
       };
@@ -168,6 +204,7 @@ function CheckoutContent() {
         image: "/images/morocco_store_showcase.jpg",
         badgeColor: "from-cyan-500 to-blue-600 text-white",
         market: "🇲🇦 المغرب",
+        currency: "MAD" as const,
         basePrice: 3000,
         whiteLabelFee: 1500,
       };
@@ -181,6 +218,7 @@ function CheckoutContent() {
       image: "/images/morocco_landing_showcase.jpg",
       badgeColor: "from-rose-500 to-purple-600 text-white",
       market: "🇲🇦 المغرب",
+      currency: "MAD" as const,
       basePrice: 1500,
       whiteLabelFee: 1000,
     };
@@ -194,7 +232,10 @@ function CheckoutContent() {
 
   // Dynamic price calculation strictly considering White-label
   const rawNumericPrice = planDetails.basePrice + (whiteLabel ? planDetails.whiteLabelFee : 0);
-  const formattedPrice = `${rawNumericPrice.toLocaleString()} درهم`;
+  const formattedPrice =
+    planDetails.currency === "USD"
+      ? `${rawNumericPrice.toLocaleString("en-US")} USD`
+      : `${rawNumericPrice.toLocaleString("en-US")} درهم`;
 
   // PayPal Payment Link Check
   const paypalUrl = getPayPalPaymentLink(rawNumericPrice, selectedPlan);
@@ -289,7 +330,7 @@ function CheckoutContent() {
       order_phone: orderPhone.trim() || customerPhone.trim(),
       plan_tier: planTitle,
       amount: rawNumericPrice,
-      currency: "MAD",
+      currency: planDetails.currency,
       payment_method: "PayPal",
       payment_status: "unpaid",
       product_images: productImages,
@@ -333,7 +374,7 @@ function CheckoutContent() {
         order_phone: orderPhone.trim() || customerPhone.trim(),
         plan_tier: planTitle,
         amount: rawNumericPrice,
-        currency: "MAD",
+        currency: planDetails.currency,
         payment_method: "PayPal",
         payment_status: "unpaid",
         white_label: whiteLabel,
@@ -642,7 +683,7 @@ function CheckoutContent() {
                     {whiteLabel && (
                       <div className="flex items-center justify-between text-[11px] font-bold text-slate-500 px-1">
                         <span>سعر الباقة الأساسي:</span>
-                        <span className="font-mono">{planDetails.basePrice.toLocaleString()} د.م</span>
+                        <span className="font-mono">{planDetails.basePrice.toLocaleString("en-US")} {planDetails.currency === "USD" ? "USD" : "د.م"}</span>
                       </div>
                     )}
                     {whiteLabel && (
@@ -651,7 +692,7 @@ function CheckoutContent() {
                           <Shield className="w-3 h-3 text-purple-600" />
                           <span>رسوم إزالة حقوق المطور:</span>
                         </span>
-                        <span className="font-mono">+{planDetails.whiteLabelFee.toLocaleString()} د.م</span>
+                        <span className="font-mono">+{planDetails.whiteLabelFee.toLocaleString("en-US")} {planDetails.currency === "USD" ? "USD" : "د.م"}</span>
                       </div>
                     )}
                     <div className="flex items-center justify-between pt-0.5">
@@ -898,7 +939,7 @@ function CheckoutContent() {
                           <Shield className="w-4 h-4 text-purple-600 fill-purple-100" />
                         </div>
                         <div className="text-[11px] sm:text-xs font-bold text-purple-700/90 leading-tight mt-0.5">
-                          تسليم المتجر كعلامة تجارية مستقلة لك بدون أي شعار لوكالتنا (+{planDetails.whiteLabelFee.toLocaleString()} د.م)
+                          تسليم المتجر كعلامة تجارية مستقلة لك بدون أي شعار لوكالتنا (+{planDetails.whiteLabelFee.toLocaleString("en-US")} {planDetails.currency === "USD" ? "USD" : "د.م"})
                         </div>
                       </div>
                     </div>
@@ -1099,7 +1140,7 @@ function CheckoutContent() {
                             <span className="text-purple-600">🛡️</span>
                           </div>
                           <div className="text-[10px] sm:text-[11px] font-bold text-purple-700/85 leading-tight mt-0.5">
-                            تسليم المتجر كعلامة تجارية مستقلة للتاجر بدون أي شعار للمنصة (+{planDetails.whiteLabelFee.toLocaleString()} د.م)
+                            تسليم المتجر كعلامة تجارية مستقلة للتاجر بدون أي شعار للمنصة (+{planDetails.whiteLabelFee.toLocaleString("en-US")} {planDetails.currency === "USD" ? "USD" : "د.م"})
                           </div>
                         </div>
                       </div>
