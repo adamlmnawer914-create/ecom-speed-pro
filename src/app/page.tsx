@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { MotionConfig } from "framer-motion";
 import { useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
@@ -17,9 +16,6 @@ import AccountModal from "@/components/AccountModal";
 import SearchModal from "@/components/SearchModal";
 import PackageSelectModal from "@/components/PackageSelectModal";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
-import AnimeEnergyCanvas from "@/components/anime/AnimeEnergyCanvas";
-import AnimeIntroSequence from "@/components/anime/AnimeIntroSequence";
-import AnimeSectionStage from "@/components/anime/AnimeSectionStage";
 
 export default function Home() {
   const router = useRouter();
@@ -62,14 +58,7 @@ export default function Home() {
   };
 
   return (
-    <MotionConfig reducedMotion="user">
     <main className="relative min-h-screen flex flex-col bg-[#eaf4fd] text-[#0c1833] overflow-x-hidden">
-      {/* Epic Anime Opening Intro Sequence (plays once per session with Skip button) */}
-      <AnimeIntroSequence />
-
-      {/* Live Anime VFX Canvas: Energy Particles • Electric Lightning • Scroll Speed Lines */}
-      <AnimeEnergyCanvas />
-
       {/* Store Background matching attached image exactly */}
       <div 
         className="fixed inset-0 w-full h-full bg-[url('/images/store_bg_master.webp')] bg-cover bg-top bg-no-repeat -z-20 pointer-events-none" 
@@ -91,24 +80,16 @@ export default function Home() {
       />
 
       {/* Features Ribbon */}
-      <AnimeSectionStage>
-        <FeaturesRibbon />
-      </AnimeSectionStage>
+      <FeaturesRibbon />
 
       {/* Services & Pricing Section */}
-      <AnimeSectionStage delay={0.05}>
-        <PricingSection onSelectPlan={handleOpenOrder} />
-      </AnimeSectionStage>
+      <PricingSection onSelectPlan={handleOpenOrder} />
 
       {/* Futuristic 3D Social Media Stage Section matching user attachment */}
-      <AnimeSectionStage delay={0.05}>
-        <SocialSection />
-      </AnimeSectionStage>
+      <SocialSection />
 
       {/* About Us & Vision Section */}
-      <AnimeSectionStage delay={0.05}>
-        <AboutSection />
-      </AnimeSectionStage>
+      <AboutSection />
 
       {/* Redesigned Luxury Master Footer Suite */}
       <Footer
@@ -180,6 +161,5 @@ export default function Home() {
         </span>
       </a>
     </main>
-    </MotionConfig>
   );
 }
